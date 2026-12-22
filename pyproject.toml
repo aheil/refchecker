@@ -65,6 +65,10 @@ optional = [
     "scikit-learn>=1.8.0",
     "joblib>=1.5.3",
 ]
+mcp = [
+    "mcp>=1.10.0",
+    "academic-refchecker[webui]",  # the MCP server runs the WebUI pipeline (ProgressRefChecker)
+]
 litellm = [
     "litellm>=1.97.0,<1.106.0",
 ]
@@ -95,6 +99,7 @@ Repository = "https://github.com/markrussinovich/refchecker"
 [project.scripts]
 academic-refchecker = "refchecker.core.refchecker:main"
 refchecker-webui = "backend.cli:main"
+refchecker-mcp = "backend.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src", "."]
